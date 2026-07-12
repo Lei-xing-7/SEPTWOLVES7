@@ -1,0 +1,17 @@
+{
+  "name": "Q TEAM SEVEN",
+  "short_name": "Q TEAM",
+  "description": "Premium Cyberpunk Ledger and Reconciliation Dashboard",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#010103",
+  "theme_color": "#ff003c",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

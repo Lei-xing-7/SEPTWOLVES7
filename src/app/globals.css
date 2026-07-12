@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #010103;
+  --color-foreground: #ffffff;
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Rajdhani', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+:root {
+  --neon-purple: #9d00ff;
+  --neon-cyan: #00d2ff;
+  --neon-red: #ff003c;
+  --panel-bg: rgba(0, 0, 0, 0.7);
+  background-color: #010103;
+  color: #ffffff;
+}
+
+html, body {
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-display {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.font-mono-cyber {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Ambient scanlines + animated grid */
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(157, 0, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  animation: grid-pan 40s linear infinite;
+}
+
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 400px 400px, 400px 400px; }
+}
+
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.25) 3px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}
+
+/* Living pulse for total numbers */
+.pulse-value {
+  animation: value-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes value-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); opacity: 1; }
+  50%      { filter: drop-shadow(0 0 14px currentColor); opacity: 0.92; }
+}
+
+/* Row hover lift */
+.row-lift {
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.row-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 3px 0 0 var(--neon-cyan), 0 4px 20px rgba(0, 210, 255, 0.08);
+}
+
+/* Flicker for neon headers */
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.6; }
+}
+.flicker { animation: flicker 6s infinite; }
+
+@keyframes noise-anim {
+  0% { transform: translate(0,0) }
+  10% { transform: translate(-5%,-5%) }
+  20% { transform: translate(-10%,5%) }
+  30% { transform: translate(5%,-10%) }
+  40% { transform: translate(-5%,15%) }
+  50% { transform: translate(-10%,5%) }
+  60% { transform: translate(15%,0) }
+  70% { transform: translate(0,10%) }
+  80% { transform: translate(-15%,0) }
+  90% { transform: translate(10%,5%) }
+  100% { transform: translate(5%,0) }
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: noise-anim 0.2s infinite;
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+.animate-slow-zoom {
+  animation: slow-zoom 30s linear infinite alternate;
+}
+
+/* 3D extruded wordmark */
+.title-3d {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd2dc 38%, #ff2a55 62%, #7a0018 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  text-shadow:
+    1px 1px 0 #6a0018,
+    2px 2px 0 #5a0014,
+    3px 3px 0 #4a0010,
+    4px 4px 0 #3a000c,
+    5px 5px 0 #2a0008,
+    6px 6px 0 #1a0004,
+    7px 8px 18px rgba(0,0,0,0.75),
+    0 0 30px rgba(255,0,60,0.45),
+    0 0 60px rgba(255,0,60,0.25);
+  transform: perspective(900px) rotateX(6deg) rotateY(-4deg);
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s;
+  animation: title-sway 8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 14px rgba(255,0,60,0.35));
+}
+
+.title-3d-small {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #ffd2dc 38%, #ff2a55 62%, #7a0018 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  text-shadow:
+    1px 1px 0 #6a0018,
+    2px 2px 0 #3a000c,
+    3px 4px 8px rgba(0,0,0,0.75),
+    0 0 15px rgba(255,0,60,0.35);
+  transform: perspective(900px) rotateX(4deg) rotateY(-2deg);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.title-3d:hover {
+  transform: perspective(900px) rotateX(10deg) rotateY(-10deg) scale(1.04);
+  filter: drop-shadow(0 10px 24px rgba(255,0,60,0.55)) brightness(1.08);
+}
+
+@keyframes title-sway {
+  0%   { transform: perspective(900px) rotateX(6deg)  rotateY(-4deg); }
+  50%  { transform: perspective(900px) rotateX(4deg)  rotateY(-2deg); }
+  100% { transform: perspective(900px) rotateX(7deg)  rotateY(-5deg); }
+}
+
+.title-3d--cyan {
+  background: linear-gradient(180deg, #ffffff 0%, #d7f7ff 38%, #20d4ff 62%, #004d66 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  text-shadow:
+    1px 1px 0 #003a4d,
+    2px 2px 0 #002f3f,
+    3px 3px 0 #002431,
+    4px 4px 0 #001a24,
+    5px 5px 0 #001018,
+    6px 6px 0 #00080c,
+    7px 8px 18px rgba(0,0,0,0.75),
+    0 0 30px rgba(0,210,255,0.5),
+    0 0 60px rgba(0,210,255,0.25);
+  filter: drop-shadow(0 6px 14px rgba(0,210,255,0.4));
+}
+
+.title-3d--cyan:hover {
+  filter: drop-shadow(0 10px 24px rgba(0,210,255,0.6)) brightness(1.08);
+}
+
+/* 3D extruded logo plate */
+.logo-3d {
+  transform: perspective(1100px) rotateY(-10deg) rotateX(6deg);
+  transform-origin: center center;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s;
+  filter:
+    drop-shadow(2px 2px 0 rgba(90,0,20,0.95))
+    drop-shadow(4px 4px 0 rgba(70,0,16,0.9))
+    drop-shadow(6px 6px 0 rgba(50,0,12,0.85))
+    drop-shadow(8px 8px 0 rgba(35,0,9,0.8))
+    drop-shadow(10px 10px 0 rgba(20,0,5,0.75))
+    drop-shadow(12px 14px 22px rgba(0,0,0,0.7))
+    drop-shadow(0 0 40px rgba(255,0,60,0.45))
+    drop-shadow(0 0 80px rgba(255,0,60,0.25));
+  animation: logo-sway 9s ease-in-out infinite alternate;
+  will-change: transform, filter;
+}
+
+.logo-3d:hover {
+  transform: perspective(1100px) rotateY(-18deg) rotateX(10deg) scale(1.04);
+  filter:
+    drop-shadow(3px 3px 0 rgba(90,0,20,0.95))
+    drop-shadow(6px 6px 0 rgba(70,0,16,0.9))
+    drop-shadow(9px 9px 0 rgba(50,0,12,0.85))
+    drop-shadow(12px 12px 0 rgba(35,0,9,0.8))
+    drop-shadow(15px 15px 0 rgba(20,0,5,0.75))
+    drop-shadow(18px 20px 30px rgba(0,0,0,0.75))
+    drop-shadow(0 0 60px rgba(255,0,60,0.65))
+    drop-shadow(0 0 120px rgba(255,0,60,0.4));
+}
+
+/* Emblem plaque — the shield sits on a forged metal plate */
+.logo-plaque {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(255, 0, 60, 0.18) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+  border: 1px solid rgba(255, 0, 60, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -40px 60px rgba(0, 0, 0, 0.8),
+    inset 0 0 60px rgba(255, 0, 60, 0.15),
+    0 30px 80px rgba(0, 0, 0, 0.75),
+    0 0 60px rgba(255, 0, 60, 0.25);
+  overflow: hidden;
+}
+
+.logo-plaque::before {
+  /* subtle metallic noise / brushed sheen */
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.logo-plaque::after {
+  /* inner red ring */
+  content: '';
+  position: absolute; inset: 8px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 0, 60, 0.25);
+  pointer-events: none;
+}
+
+/* Floating shield — gentle levitation, clean red rim light (no warping extrusion) */
+.logo-float {
+  position: relative;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 22px rgba(255, 0, 60, 0.55))
+    drop-shadow(0 14px 26px rgba(0, 0, 0, 0.75))
+    drop-shadow(0 0 2px rgba(255, 200, 210, 0.35));
+  animation: logo-float 5s ease-in-out infinite;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s;
+  will-change: transform, filter;
+}
+
+.logo-plaque:hover .logo-float {
+  transform: translateY(-6px) scale(1.03);
+  filter:
+    drop-shadow(0 0 36px rgba(255, 0, 60, 0.8))
+    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.8))
+    drop-shadow(0 0 4px rgba(255, 220, 225, 0.6));
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0)     rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(-0.6deg); }
+}
+
+/* Sweeping scan line across the plaque */
+.scan-line {
+  position: absolute;
+  left: 6%; right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.9), transparent);
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+  opacity: 0.7;
+  animation: scan 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes scan {
+  0%   { top: 8%;  opacity: 0; }
+  10%  { opacity: 0.85; }
+  90%  { opacity: 0.85; }
+  100% { top: 92%; opacity: 0; }
+}
+
+/* HUD corner brackets */
+.hud-corner {
+  position: absolute;
+  width: 22px; height: 22px;
+  border: 2px solid rgba(255, 0, 60, 0.85);
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 0, 60, 0.6));
+}
+.hud-corner.tl { top: 10px; left: 10px;  border-right: none; border-bottom: none; border-top-left-radius: 4px; }
+.hud-corner.tr { top: 10px; right: 10px; border-left: none;  border-bottom: none; border-top-right-radius: 4px; }
+.hud-corner.bl { bottom: 10px; left: 10px;  border-right: none; border-top: none; border-bottom-left-radius: 4px; }
+.hud-corner.br { bottom: 10px; right: 10px; border-left: none;  border-top: none; border-bottom-right-radius: 4px; }
+
+body {
+  background-color: #010103;
+  color: #ffffff;
+  background-image: 
+    linear-gradient(rgba(1, 1, 3, 0.9), rgba(1, 1, 3, 0.9)),
+    url('/cyber-matrix.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Intense Neon Borders */
+.neon-border-purple {
+  border: 1px solid var(--neon-purple);
+  box-shadow: 0 0 15px var(--neon-purple), inset 0 0 10px rgba(157, 0, 255, 0.2);
+}
+
+.neon-border-cyan {
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.neon-border-red {
+  border: 2px solid var(--neon-red);
+  box-shadow: 0 0 25px var(--neon-red), inset 0 0 15px rgba(255, 0, 60, 0.3);
+}
+
+/* Laser-Cut Panels */
+.laser-panel {
+  @apply relative overflow-hidden backdrop-blur-xl bg-black/60 rounded-sm;
+  clip-path: polygon(
+    0% 10px, 10px 0%, 
+    calc(100% - 10px) 0%, 100% 10px, 
+    100% calc(100% - 10px), calc(100% - 10px) 100%, 
+    10px 100%, 0% calc(100% - 10px)
+  );
+}
+
+/* Neon Text */
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.neon-text-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 8px var(--neon-purple);
+}
+
+/* Heavy Buttons */
+.btn-cyber-purple {
+  @apply bg-[#9d00ff] text-white font-black uppercase tracking-widest transition-all duration-300 py-4;
+  box-shadow: 0 0 20px rgba(157, 0, 255, 0.6);
+}
+
+.btn-cyber-purple:hover {
+  @apply scale-[1.02] brightness-110;
+  box-shadow: 0 0 35px rgba(157, 0, 255, 0.8);
+}
+
+/* Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #333;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-purple);
+}
+
+/* Logo Animation */
+.shield-logo {
+  filter: drop-shadow(0 0 40px rgba(255, 0, 60, 0.5));
+  animation: logo-vibrate 4s infinite alternate;
+}
+
+@keyframes logo-vibrate {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.02) rotate(0.5deg); }
+  100% { transform: scale(1) rotate(-0.5deg); }
+}
+
+.glow-spill {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.15;
+}
